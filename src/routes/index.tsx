@@ -6,7 +6,6 @@ import { SkillsNetwork3D } from "@/components/SkillsNetwork3D";
 import { NeuralNetworkBG } from "@/components/NeuralNetworkBG";
 import { NeuralBrainVisual } from "@/components/NeuralBrainVisual";
 import heroOrb from "@/assets/hero-orb.jpg";
-import dither from "@/assets/dither.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -34,14 +33,48 @@ const NAV = [
   { label: "Contact", href: "#contact" },
 ];
 
-const SKILLS = [
-  { code: "S/01", name: "Python", note: "Core language for data, modelling and tooling." },
-  { code: "S/02", name: "SQL", note: "Query design, joins, window functions, warehousing." },
-  { code: "S/03", name: "DSA", note: "Data structures and algorithms for clean, fast code." },
-  { code: "S/04", name: "Machine Learning", note: "Regression, trees, boosting, evaluation." },
-  { code: "S/05", name: "Deep Learning", note: "CNNs, RNNs, transfer learning with PyTorch." },
-  { code: "S/06", name: "NLP", note: "Text pipelines, embeddings, transformers." },
-  { code: "S/07", name: "Generative AI", note: "LLM apps, prompting, RAG, agents." },
+const SKILL_GROUPS = [
+  {
+    code: "01",
+    title: "Languages",
+    items: ["Python", "HTML", "CSS", "Javascript"],
+  },
+  {
+    code: "02",
+    title: "Libraries & Frameworks",
+    items: [
+      "Numpy",
+      "Pandas",
+      "Matplotlib",
+      "Seaborn",
+      "Scikit-learn",
+      "NLTK",
+      "Tensorflow",
+      "Langchain",
+    ],
+  },
+  {
+    code: "03",
+    title: "Tools",
+    items: [
+      "VS Code",
+      "Jupyter Notebook",
+      "Google Colab",
+      "Kaggle",
+      "Antigravity IDE",
+    ],
+  },
+  {
+    code: "04",
+    title: "Concepts",
+    items: [
+      "NLP",
+      "Machine Learning",
+      "Deep Learning",
+      "Transformer",
+      "GenAI",
+    ],
+  },
 ];
 
 const PROJECTS = [
@@ -311,47 +344,39 @@ function Index() {
             Tools I use to ship reliable models
           </Reveal>
 
-          <div className="scene-3d mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {SKILLS.map((s, i) => (
-              <Reveal key={s.code} variant="scale" delay={i * 65} className="h-full">
+          <div className="scene-3d mt-12 grid gap-4 sm:grid-cols-2">
+            {SKILL_GROUPS.map((g, i) => (
+              <Reveal key={g.code} variant="scale" delay={i * 80} className="h-full">
                 <Tilt
                   as="article"
-                  max={8}
-                  lift={18}
-                  className="section-card group flex h-full min-h-[11rem] flex-col justify-between rounded-2xl border border-border/70 bg-card/80 p-6 hover:bg-card"
+                  max={7}
+                  lift={14}
+                  className="section-card group flex h-full flex-col rounded-2xl border border-border/70 bg-card/80 p-6 hover:bg-card"
                 >
-                  <span className="text-[10px] tracking-wider text-muted-foreground">{s.code}</span>
-                  <div className="layer-lift">
-                    <h3 className="text-lg font-light tracking-tight transition-colors group-hover:text-accent">
-                      {s.name}
-                    </h3>
-                    <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">{s.note}</p>
+                  <div className="flex items-baseline justify-between">
+                    <span className="text-[10px] tracking-wider text-muted-foreground">
+                      S/{g.code}
+                    </span>
+                    <span className="text-[10px] tracking-[0.18em] text-muted-foreground/70 uppercase">
+                      {g.title}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 text-lg font-light tracking-tight transition-colors group-hover:text-accent">
+                    {g.title}
+                  </h3>
+                  <div className="layer-lift mt-5 flex flex-wrap gap-2">
+                    {g.items.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-full border border-border/80 bg-background/70 px-3 py-1 text-[11px] tracking-tight text-foreground/85 shadow-sm transition-colors group-hover:border-accent/30 group-hover:text-foreground"
+                      >
+                        {item}
+                      </span>
+                    ))}
                   </div>
                 </Tilt>
               </Reveal>
             ))}
-
-            <Reveal variant="scale" delay={SKILLS.length * 65} className="h-full">
-              <Tilt
-                as="article"
-                max={8}
-                lift={18}
-                className="section-card relative flex h-full min-h-[11rem] items-end overflow-hidden rounded-2xl border border-ink/20 bg-ink p-6"
-              >
-                <img
-                  src={dither}
-                  alt="Dithered halftone texture"
-                  width={1024}
-                  height={768}
-                  loading="lazy"
-                  className="animate-glow absolute inset-0 size-full object-cover opacity-80"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent" />
-                <p className="layer-lift relative text-[11px] leading-relaxed text-ink-foreground/90">
-                  Always learning — currently deepening LLM evaluation and agentic workflows.
-                </p>
-              </Tilt>
-            </Reveal>
           </div>
         </div>
       </section>
@@ -461,8 +486,8 @@ function Index() {
                     href={c.href}
                     target={c.href.startsWith("http") ? "_blank" : undefined}
                     rel={c.href.startsWith("http") ? "noreferrer" : undefined}
-                    max={7}
-                    lift={14}
+                    max={8}
+                    lift={16}
                     className="section-card group flex h-full items-center gap-4 rounded-2xl border border-border/70 bg-card/80 p-5 hover:bg-card"
                   >
                     <span className="flex size-10 items-center justify-center rounded-xl bg-accent/10 text-accent transition-colors group-hover:bg-accent group-hover:text-accent-foreground">
