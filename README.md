@@ -1,24 +1,44 @@
-# Karthikeyan's Showcase
+# Karthikeyan Y — Portfolio
 
-https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/a/Sentinel.mp4 copy the video formatt and change the concept into a portfolio website with my name skills and project i created name karthikeyan.Y skills _python,sql,dsa,ml,dl,nlp,gen ai projects - add some ml  projects add linked in github contact info etc
+Premium portfolio for **Karthikeyan Y** (AI Engineer) focused on Machine Learning, Deep Learning, NLP, and Generative AI.
 
-This project was built with [Lovable](https://lovable.dev).
+**Live:** [ykarthikeyanportfoliowebsite.vercel.app](https://ykarthikeyanportfoliowebsite.vercel.app)
 
-## Build with Lovable
+## Highlights
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/2909cc76-20fb-413d-8d38-8509e32130f8).
+- Cinematic dark hero with neural network visuals
+- Skills: Python, SQL, DSA, ML, DL, NLP, GenAI
+- Project cards with direct GitHub links
+- Contact: Email · LinkedIn · GitHub
+- Built with Vite + React + TanStack Router + Tailwind
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+## Skills featured
+
+- **Core:** Python, SQL, DSA, JavaScript
+- **ML:** Scikit-learn, XGBoost, Pandas, NumPy
+- **DL & NLP:** PyTorch, TensorFlow, Transformers, spaCy
+- **GenAI:** LLMs, LangChain, RAG, Agents, Groq
+
+## Projects
+
+| Project | Stack | Link |
+|--------|--------|------|
+| Churn Prediction with ANN | TensorFlow · ANN | [Repo](https://github.com/KarthiKN-ML/Churn_Prediction-with-ANN) |
+| Enhanced Chatbot with GROQ | Python · Groq · LLM | [Repo](https://github.com/KarthiKN-ML/Enhanced-Chatbot-using-GROQ) |
+| RAG Knowledge Assistant | LangChain · Vector DB | GitHub |
+| + more ML / NLP demos | — | GitHub |
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
+git clone https://github.com/KarthiKN-ML/karthikeyan-s-showcase.git
+cd karthikeyan-s-showcase
 npm i
 npm run dev
 ```
+
+## Deploy
+
+Push to `main` — Vercel will redeploy automatically if connected.
+
+Originally scaffolded with [Lovable](https://lovable.dev).
