@@ -139,7 +139,7 @@ export function SkillsNetwork3D() {
           if (dist > 130) continue;
           const alpha = (1 - dist / 130) * 0.18 * Math.min(a.p.scale, b.p.scale);
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(255, 160, 90, ${alpha})`;
+          ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
           ctx.lineWidth = 0.7;
           ctx.moveTo(a.p.sx, a.p.sy);
           ctx.lineTo(b.p.sx, b.p.sy);
@@ -152,20 +152,20 @@ export function SkillsNetwork3D() {
         const glow = n.label ? 0.5 : 0.3;
 
         ctx.beginPath();
-        ctx.fillStyle = `rgba(255, 140, 60, ${glow * 0.25 * p.scale})`;
+        ctx.fillStyle = `rgba(14, 165, 233, ${glow * 0.25 * p.scale})`;
         ctx.arc(p.sx, p.sy, r * 3.2, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.beginPath();
         ctx.fillStyle = n.label
-          ? `rgba(255, 200, 140, ${0.85 * p.scale})`
-          : `rgba(255, 180, 120, ${0.5 * p.scale})`;
+          ? `rgba(186, 230, 253, ${0.85 * p.scale})`
+          : `rgba(125, 211, 252, ${0.5 * p.scale})`;
         ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
         ctx.fill();
 
         if (n.label && p.scale > 0.55) {
-          ctx.font = `${Math.max(9, 11 * p.scale)}px "Share Tech Mono", monospace`;
-          ctx.fillStyle = `rgba(255, 235, 210, ${0.55 * p.scale})`;
+          ctx.font = `${Math.max(9, 11 * p.scale)}px "IBM Plex Mono", ui-monospace, monospace`;
+          ctx.fillStyle = `rgba(224, 242, 254, ${0.55 * p.scale})`;
           ctx.textAlign = "center";
           ctx.textBaseline = "bottom";
           ctx.fillText(n.label, p.sx, p.sy - r - 4);
