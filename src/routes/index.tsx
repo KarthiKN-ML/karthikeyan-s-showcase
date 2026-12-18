@@ -83,39 +83,38 @@ const SKILL_GROUPS = [
 const PROJECTS = [
   {
     id: "01",
-    title: "Customer Churn Predictor",
-    stack: "Python · scikit-learn · XGBoost",
-    body: "End-to-end ML pipeline that scores subscription customers on churn risk, with feature engineering on usage logs and SHAP-based explanations for retention teams.",
+    title: "Conversational RAG Multi-PDF Chatbot",
+    stack: "Streamlit · RAG · LangChain",
+    body: "Chat across multiple PDFs with conversation history and retrieval-augmented answers.",
+    href: "https://conversationalragmulti-pdfchatbotwithhistory-jurugmqp6zas4xrub.streamlit.app/",
   },
   {
     id: "02",
-    title: "Medical Image Classifier",
-    stack: "PyTorch · CNN · Transfer Learning",
-    body: "Deep learning model for chest X-ray classification using a fine-tuned ResNet backbone, augmentation and Grad-CAM heatmaps to surface where the model looks.",
+    title: "Chat with SQL Database",
+    stack: "Streamlit · SQL · LLM",
+    body: "Natural-language questions over a SQL database — ask in plain English, get structured answers.",
+    href: "https://chatwithsqldatabaseapp-9omhsggfbztk66rejqnfwh.streamlit.app/",
   },
   {
     id: "03",
-    title: "Resume Screening NLP Engine",
-    stack: "spaCy · Transformers · FastAPI",
-    body: "NLP service that parses resumes, extracts entities and ranks candidates against a job description using sentence embeddings and cosine similarity.",
+    title: "URL To Content Generator",
+    stack: "Streamlit · NLP · Summarization",
+    body: "Paste a URL and generate a clear content summary from the page.",
+    href: "https://url-to-contentsummarizerapp-eqzxmsfmg2zmgkwmtqkfry.streamlit.app/",
   },
   {
     id: "04",
-    title: "RAG Knowledge Assistant",
-    stack: "LangChain · Vector DB · LLM",
-    body: "Generative AI assistant that answers questions over private documents with chunked retrieval, citation of sources and streaming responses.",
+    title: "Basic RAG Document Q&A Chatbot",
+    stack: "Streamlit · RAG · Groq",
+    body: "Document Q&A chatbot powered by RAG and fast Groq inference.",
+    href: "https://rag-document-app-groq-hzg8sddfcjzt3vjgekxprq.streamlit.app/",
   },
   {
     id: "05",
-    title: "Sales Forecasting System",
-    stack: "Pandas · Prophet · SQL",
-    body: "Time-series forecasting on multi-store retail data with holiday effects, backtesting and a SQL warehouse feeding scheduled retraining.",
-  },
-  {
-    id: "06",
-    title: "Sentiment Intelligence Dashboard",
-    stack: "NLP · BERT · Streamlit",
-    body: "Fine-tuned BERT classifier over product reviews with aspect-level sentiment, topic clustering and a live dashboard for trend monitoring.",
+    title: "Enhanced Q&A Chatbot",
+    stack: "Streamlit · Groq · LLM",
+    body: "Enhanced conversational Q&A chatbot with Groq for low-latency responses.",
+    href: "https://enhanced-chatbot-using-groq-qbevm7w9ayzbuhnyjnrkpb.streamlit.app/",
   },
 ];
 
@@ -398,7 +397,10 @@ function Index() {
                 className="h-full"
               >
                 <Tilt
-                  as="article"
+                  as="a"
+                  href={p.href}
+                  target="_blank"
+                  rel="noreferrer"
                   max={6}
                   lift={16}
                   className="card-shine section-card group h-full rounded-2xl border border-ink-foreground/10 bg-ink/60 p-8 backdrop-blur-sm hover:bg-ink-foreground/[0.05]"
@@ -413,15 +415,10 @@ function Index() {
                     {p.title}
                   </h3>
                   <p className="mt-3 max-w-md text-[12px] leading-relaxed text-ink-foreground/55">{p.body}</p>
-                  <a
-                    href="https://github.com/KarthiKN-ML"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-8 inline-flex items-center gap-2.5 text-[11px] text-ink-foreground/60 transition-all duration-300 group-hover:gap-3 group-hover:text-ink-foreground"
-                  >
+                  <span className="mt-8 inline-flex items-center gap-2.5 text-[11px] text-ink-foreground/60 transition-all duration-300 group-hover:gap-3 group-hover:text-ink-foreground">
                     <Arrow />
-                    View code
-                  </a>
+                    Open live app
+                  </span>
                 </Tilt>
               </Reveal>
             ))}
