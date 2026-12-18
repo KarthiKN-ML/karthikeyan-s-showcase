@@ -37,49 +37,45 @@ const SKILL_GROUPS = [
   {
     code: "01",
     title: "Languages",
-    items: ["Python", "SQL", "JavaScript", "TypeScript"],
+    items: ["Python", "SQL", "HTML", "CSS"],
   },
   {
     code: "02",
     title: "Libraries & Frameworks",
     items: [
-      "Scikit-learn",
-      "PyTorch",
-      "TensorFlow",
-      "Transformers",
-      "LangChain",
+      "Numpy",
       "Pandas",
-      "NumPy",
-      "spaCy",
-      "FastAPI",
-      "Streamlit",
+      "Matplotlib",
+      "Seaborn",
+      "Scikit-learn",
+      "NLTK",
+      "Tensorflow",
+      "Langchain",
+      "Langgraph",
     ],
   },
   {
     code: "03",
-    title: "Tools & Platforms",
-    items: ["Git",
-      "Docker",
+    title: "Tools",
+    items: [
       "VS Code",
-      "Jupyter",
-      "AWS",
-      "Hugging Face",
-      "Weights & Biases",
-      "PostgreSQL",
+      "Jupyter Notebook",
+      "Google Colab",
+      "Kaggle",
+      "Antigravity IDE",
+      "Git",
+      "Github",
     ],
   },
   {
     code: "04",
-    title: "Core strengths",
+    title: "Concepts",
     items: [
+      "NLP",
       "Machine Learning",
       "Deep Learning",
-      "NLP",
+      "Transformer",
       "Generative AI",
-      "RAG systems",
-      "Feature engineering",
-      "Model evaluation",
-      "DSA",
     ],
   },
 ];
@@ -339,7 +335,7 @@ function Index() {
             delay={80}
             className="mt-4 max-w-lg text-2xl font-light tracking-tight sm:text-[1.85rem]"
           >
-            Tools I use to ship ML and AI systems
+            Languages, libraries, tools & concepts I work with
           </Reveal>
 
           <div className="scene-3d mt-12 grid gap-4 sm:grid-cols-2">
