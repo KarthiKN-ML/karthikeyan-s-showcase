@@ -130,9 +130,6 @@
 
   html {
     scroll-behavior: smooth;
-  }
-
-  html {
     font-size: 16px;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
@@ -235,7 +232,8 @@
     opacity: 0;
     transition:
       opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: opacity, transform;
   }
   .reveal-up {
@@ -254,7 +252,11 @@
     filter: blur(6px);
     transform: translate3d(0, 16px, 0);
   }
-  .reveal.in {
+  .reveal-fade {
+    transform: none;
+  }
+  /* CRITICAL: Reveal.tsx adds class "is-revealed" */
+  .reveal.is-revealed {
     opacity: 1;
     transform: none;
     filter: none;
@@ -335,6 +337,11 @@
     body::after {
       display: none;
     }
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+    }
   }
 }
 
@@ -355,16 +362,6 @@
   .section-pad {
     padding-left: max(1rem, env(safe-area-inset-left));
     padding-right: max(1rem, env(safe-area-inset-right));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tilt-3d,
-  .reveal,
-  .animate-rise,
-  .animate-glow {
-    transition: none !important;
-    animation: none !important;
   }
 }
 
