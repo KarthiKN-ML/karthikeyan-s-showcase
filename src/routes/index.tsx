@@ -63,7 +63,6 @@ const SKILL_GROUPS = [
       "NLTK",
       "TensorFlow",
       "LangChain",
-      "LangChain Community",
       "LangGraph",
       "Groq API",
     ],
