@@ -1,38 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <linearGradient id="kFill" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#e0f2fe"/>
-      <stop offset="35%" stop-color="#7dd3fc"/>
-      <stop offset="70%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#0284c7"/>
+    <!-- Crystal K: ivory → bronze → deep bronze -->
+    <linearGradient id="kFill" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#F7F0E4"/>
+      <stop offset="28%" stop-color="#D4B88C"/>
+      <stop offset="62%" stop-color="#A58A65"/>
+      <stop offset="100%" stop-color="#6E5A40"/>
+    </linearGradient>
+    <linearGradient id="kShine" x1="0%" y1="0%" x2="40%" y2="70%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#F2EFE7" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#A58A65" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7dd3fc"/>
-      <stop offset="100%" stop-color="#0ea5e9"/>
+      <stop offset="0%" stop-color="#D4B88C"/>
+      <stop offset="50%" stop-color="#A58A65"/>
+      <stop offset="100%" stop-color="#7A6648"/>
     </linearGradient>
+    <linearGradient id="tileBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C4A882"/>
+      <stop offset="100%" stop-color="#A58A65"/>
+    </linearGradient>
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#2A241C"/>
+      <stop offset="70%" stop-color="#151512"/>
+      <stop offset="100%" stop-color="#0C0C0A"/>
+    </radialGradient>
     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feGaussianBlur stdDeviation="9" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
   </defs>
-  <!-- App tile background -->
-  <rect width="512" height="512" rx="96" fill="#020617"/>
-  <rect x="14" y="14" width="484" height="484" rx="88" fill="none" stroke="#0ea5e9" stroke-width="5" opacity="0.45"/>
+
+  <!-- App tile -->
+  <rect width="512" height="512" rx="108" fill="url(#bgGlow)"/>
+  <rect x="16" y="16" width="480" height="480" rx="96" fill="none" stroke="url(#tileBorder)" stroke-width="4.5" opacity="0.55"/>
+
   <!-- Outer glow ring -->
-  <circle cx="256" cy="256" r="168" fill="none" stroke="url(#ring)" stroke-width="12" filter="url(#glow)" opacity="0.95"/>
-  <!-- Tick marks -->
-  <circle cx="256" cy="256" r="148" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="3 9" opacity="0.65"/>
+  <circle cx="256" cy="256" r="172" fill="none" stroke="url(#ring)" stroke-width="11" filter="url(#glow)" opacity="0.9"/>
+
+  <!-- Inner fine ring -->
+  <circle cx="256" cy="256" r="152" fill="none" stroke="#A58A65" stroke-width="1.5" opacity="0.45"/>
+
+  <!-- Tick marks (gauge style) -->
+  <circle cx="256" cy="256" r="148" fill="none" stroke="#D4B88C" stroke-width="2" stroke-dasharray="2.5 10" opacity="0.55"/>
+
+  <!-- Cardinal ticks -->
+  <g stroke="#D4B88C" stroke-width="2.5" stroke-linecap="round" opacity="0.75">
+    <line x1="256" y1="78" x2="256" y2="92"/>
+    <line x1="256" y1="420" x2="256" y2="434"/>
+    <line x1="78" y1="256" x2="92" y2="256"/>
+    <line x1="420" y1="256" x2="434" y2="256"/>
+  </g>
+
   <!-- Crystal K -->
-  <text x="256" y="292" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="248" font-weight="700" fill="url(#kFill)" filter="url(#softGlow)">K</text>
+  <text x="256" y="298" text-anchor="middle" font-family="Georgia, 'Times New Roman', 'Cormorant Garamond', serif" font-size="252" font-weight="700" fill="url(#kFill)" filter="url(#softGlow)">K</text>
+  <!-- Subtle highlight overlay on K -->
+  <text x="256" y="298" text-anchor="middle" font-family="Georgia, 'Times New Roman', 'Cormorant Garamond', serif" font-size="252" font-weight="700" fill="url(#kShine)">K</text>
 </svg>
