@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Reveal } from "@/components/Reveal";
 import { NeuralBrainVisual } from "@/components/NeuralBrainVisual";
+import { SkillsNetwork3D } from "@/components/SkillsNetwork3D";
 import heroOrb from "@/assets/hero-orb.jpg";
 
 async function downloadResume() {
@@ -239,7 +240,8 @@ function Index() {
       <section className="relative min-h-[100dvh] bg-ink text-ink-foreground">
         <div className="absolute inset-0">
           <img src={heroOrb} alt="" width={1920} height={1088} className="size-full object-cover opacity-55" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/70" />
+          <SkillsNetwork3D />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/70" />
         </div>
 
         <div className="section-shell relative z-10 mx-auto flex min-h-[100dvh] max-w-6xl flex-col justify-end pb-16 pt-28 sm:pb-20 sm:pt-32">
