@@ -29,7 +29,11 @@ type Node3 = {
   r: number;
 };
 
-/** Perspective skill network — cursor repulsion + soft return to orbit around the moon. */
+/**
+ * Perspective skill network over the hero moon.
+ * Cursor repulsion works anywhere on the hero (including center text area)
+ * via window-level pointer tracking. Colors match site bronze palette.
+ */
 export function SkillsNetwork3D() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -43,7 +47,7 @@ export function SkillsNetwork3D() {
     let raf = 0;
     let w = 0;
     let h = 0;
-    /** Cursor in canvas pixels; -1 means off-canvas */
+    /** Cursor in canvas-local pixels; -1 = outside hero */
     let mxPx = -1;
     let myPx = -1;
     let reduced = false;
@@ -52,11 +56,20 @@ export function SkillsNetwork3D() {
     const nodes: Node3[] = [];
     const NODE_COUNT = 32;
     const FOCAL = 420;
-    const REPEL_RADIUS = 120;
-    const REPEL_STRENGTH = 2.4;
-    const SPRING = 0.018;
-    const DAMP = 0.92;
+    const REPEL_RADIUS = 160;
+    const REPEL_STRENGTH = 3.2;
+    const SPRING = 0.02;
+    const DAMP = 0.9;
     const DRIFT = 0.04;
+
+    // Site bronze palette on dark ink
+    // bronze #A58A65 → 165,138,101
+    // warm ivory highlight #F2EFE7 → 242,239,231
+    const C_LINE = "165, 138, 101";
+    const C_GLOW = "165, 138, 101";
+    const C_NODE = "212, 184, 140";
+    const C_NODE_LABEL = "242, 239, 231";
+    const C_LABEL = "232, 220, 198";
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -126,11 +139,9 @@ export function SkillsNetwork3D() {
       const dt = Math.min(48, now - t0) / 16;
       t0 = now;
 
-      // Slow ambient orbit of the whole field around the moon
       const rotY = now * 0.00012;
       const rotX = Math.sin(now * 0.00008) * 0.08;
 
-      // Soft home drift so the cloud stays alive
       for (const n of nodes) {
         n.hx += (Math.random() - 0.5) * DRIFT * dt;
         n.hy += (Math.random() - 0.5) * DRIFT * dt;
@@ -140,11 +151,9 @@ export function SkillsNetwork3D() {
         n.hz = Math.max(80, Math.min(560, n.hz));
       }
 
-      // Cursor repulsion in screen space → push 3D nodes away, then spring home
       const hasCursor = mxPx >= 0 && myPx >= 0;
 
       for (const n of nodes) {
-        // Spring back toward home (orbit around moon)
         n.vx += (n.hx - n.x) * SPRING * dt;
         n.vy += (n.hy - n.y) * SPRING * dt;
         n.vz += (n.hz - n.z) * SPRING * dt;
@@ -156,11 +165,9 @@ export function SkillsNetwork3D() {
           const dist = Math.sqrt(dx * dx + dy * dy) || 0.001;
           if (dist < REPEL_RADIUS) {
             const force = (1 - dist / REPEL_RADIUS) * REPEL_STRENGTH * dt;
-            // Push away from cursor in screen plane, mapped into x/y velocity
-            n.vx += (dx / dist) * force * 1.1;
-            n.vy += (dy / dist) * force * 1.1;
-            // Slight depth kick so it feels 3D
-            n.vz += force * 0.35;
+            n.vx += (dx / dist) * force * 1.15;
+            n.vy += (dy / dist) * force * 1.15;
+            n.vz += force * 0.4;
           }
         }
 
@@ -172,7 +179,6 @@ export function SkillsNetwork3D() {
         n.y += n.vy * dt;
         n.z += n.vz * dt;
 
-        // Soft bounds so nothing flies off forever
         if (n.x < -320 || n.x > 320) n.vx *= -0.5;
         if (n.y < -240 || n.y > 240) n.vy *= -0.5;
         if (n.z < 40 || n.z > 620) n.vz *= -0.5;
@@ -195,10 +201,10 @@ export function SkillsNetwork3D() {
           const dz = a.n.z - b.n.z;
           const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
           if (dist > 130) continue;
-          const alpha = (1 - dist / 130) * 0.18 * Math.min(a.p.scale, b.p.scale);
+          const alpha = (1 - dist / 130) * 0.22 * Math.min(a.p.scale, b.p.scale);
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
-          ctx.lineWidth = 0.7;
+          ctx.strokeStyle = `rgba(${C_LINE}, ${alpha})`;
+          ctx.lineWidth = 0.75;
           ctx.moveTo(a.p.sx, a.p.sy);
           ctx.lineTo(b.p.sx, b.p.sy);
           ctx.stroke();
@@ -207,32 +213,31 @@ export function SkillsNetwork3D() {
 
       for (const { n, p } of projected) {
         const r = n.r * p.scale * 1.6;
-        const glow = n.label ? 0.5 : 0.3;
+        const glow = n.label ? 0.55 : 0.32;
 
-        // Brighter when near cursor
         let boost = 1;
         if (hasCursor) {
           const ddx = p.sx - mxPx;
           const ddy = p.sy - myPx;
           const d = Math.sqrt(ddx * ddx + ddy * ddy);
-          if (d < REPEL_RADIUS) boost = 1 + (1 - d / REPEL_RADIUS) * 0.55;
+          if (d < REPEL_RADIUS) boost = 1 + (1 - d / REPEL_RADIUS) * 0.65;
         }
 
         ctx.beginPath();
-        ctx.fillStyle = `rgba(14, 165, 233, ${glow * 0.25 * p.scale * boost})`;
-        ctx.arc(p.sx, p.sy, r * 3.2 * (boost > 1 ? 1.15 : 1), 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${C_GLOW}, ${glow * 0.28 * p.scale * boost})`;
+        ctx.arc(p.sx, p.sy, r * 3.2 * (boost > 1 ? 1.2 : 1), 0, Math.PI * 2);
         ctx.fill();
 
         ctx.beginPath();
         ctx.fillStyle = n.label
-          ? `rgba(186, 230, 253, ${0.85 * p.scale * Math.min(boost, 1.2)})`
-          : `rgba(125, 211, 252, ${0.5 * p.scale * Math.min(boost, 1.2)})`;
+          ? `rgba(${C_NODE_LABEL}, ${0.88 * p.scale * Math.min(boost, 1.25)})`
+          : `rgba(${C_NODE}, ${0.55 * p.scale * Math.min(boost, 1.25)})`;
         ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
         ctx.fill();
 
         if (n.label && p.scale > 0.55) {
           ctx.font = `${Math.max(9, 11 * p.scale)}px "IBM Plex Mono", ui-monospace, monospace`;
-          ctx.fillStyle = `rgba(224, 242, 254, ${0.55 * p.scale})`;
+          ctx.fillStyle = `rgba(${C_LABEL}, ${0.6 * p.scale})`;
           ctx.textAlign = "center";
           ctx.textBaseline = "bottom";
           ctx.fillText(n.label, p.sx, p.sy - r - 4);
@@ -240,13 +245,28 @@ export function SkillsNetwork3D() {
       }
     };
 
-    const onMove = (e: MouseEvent) => {
+    /** Track pointer relative to canvas — works even when cursor is over hero text (z-10). */
+    const syncCursor = (clientX: number, clientY: number) => {
       const rect = canvas.getBoundingClientRect();
-      mxPx = e.clientX - rect.left;
-      myPx = e.clientY - rect.top;
+      if (
+        clientX < rect.left ||
+        clientX > rect.right ||
+        clientY < rect.top ||
+        clientY > rect.bottom
+      ) {
+        mxPx = -1;
+        myPx = -1;
+        return;
+      }
+      mxPx = clientX - rect.left;
+      myPx = clientY - rect.top;
     };
 
-    const onLeave = () => {
+    const onPointerMove = (e: PointerEvent) => {
+      syncCursor(e.clientX, e.clientY);
+    };
+
+    const onPointerLeaveDoc = () => {
       mxPx = -1;
       myPx = -1;
     };
@@ -279,16 +299,17 @@ export function SkillsNetwork3D() {
     resize();
     seed();
     window.addEventListener("resize", resize, { passive: true });
-    canvas.addEventListener("mousemove", onMove, { passive: true });
-    canvas.addEventListener("mouseleave", onLeave);
+    // Window-level tracking so center/text area also drives repulsion
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    document.addEventListener("pointerleave", onPointerLeaveDoc);
 
     if (!reduced) raf = requestAnimationFrame(draw);
 
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
-      canvas.removeEventListener("mousemove", onMove);
-      canvas.removeEventListener("mouseleave", onLeave);
+      window.removeEventListener("pointermove", onPointerMove);
+      document.removeEventListener("pointerleave", onPointerLeaveDoc);
       mq.removeEventListener("change", onMq);
       io.disconnect();
     };
@@ -297,7 +318,7 @@ export function SkillsNetwork3D() {
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-auto absolute inset-0 z-[1] size-full opacity-70"
+      className="pointer-events-none absolute inset-0 z-[1] size-full opacity-75"
       aria-hidden
     />
   );
