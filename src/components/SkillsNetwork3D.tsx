@@ -19,6 +19,9 @@ type Node3 = {
   x: number;
   y: number;
   z: number;
+  hx: number;
+  hy: number;
+  hz: number;
   vx: number;
   vy: number;
   vz: number;
@@ -26,7 +29,7 @@ type Node3 = {
   r: number;
 };
 
-/** Perspective-projected skill network — lighter + pauses off-screen. */
+/** Perspective skill network — cursor repulsion + soft return to orbit around the moon. */
 export function SkillsNetwork3D() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -40,14 +43,20 @@ export function SkillsNetwork3D() {
     let raf = 0;
     let w = 0;
     let h = 0;
-    let mx = 0;
-    let my = 0;
+    /** Cursor in canvas pixels; -1 means off-canvas */
+    let mxPx = -1;
+    let myPx = -1;
     let reduced = false;
     let visible = true;
 
     const nodes: Node3[] = [];
     const NODE_COUNT = 32;
     const FOCAL = 420;
+    const REPEL_RADIUS = 120;
+    const REPEL_STRENGTH = 2.4;
+    const SPRING = 0.018;
+    const DAMP = 0.92;
+    const DRIFT = 0.04;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -63,13 +72,19 @@ export function SkillsNetwork3D() {
       nodes.length = 0;
       for (let i = 0; i < NODE_COUNT; i++) {
         const isLabel = i < LABELS.length;
+        const x = (Math.random() - 0.5) * 520;
+        const y = (Math.random() - 0.5) * 360;
+        const z = Math.random() * 500 + 80;
         nodes.push({
-          x: (Math.random() - 0.5) * 520,
-          y: (Math.random() - 0.5) * 360,
-          z: Math.random() * 500 + 80,
-          vx: (Math.random() - 0.5) * 0.15,
-          vy: (Math.random() - 0.5) * 0.15,
-          vz: (Math.random() - 0.5) * 0.1,
+          x,
+          y,
+          z,
+          hx: x,
+          hy: y,
+          hz: z,
+          vx: (Math.random() - 0.5) * 0.12,
+          vy: (Math.random() - 0.5) * 0.12,
+          vz: (Math.random() - 0.5) * 0.08,
           label: isLabel ? LABELS[i] : undefined,
           r: isLabel ? 2.4 : 1.2 + Math.random() * 1.2,
         });
@@ -107,23 +122,66 @@ export function SkillsNetwork3D() {
     const draw = (now: number) => {
       raf = requestAnimationFrame(draw);
       if (reduced || !visible) return;
-      if (now - t0 < 32) return;
+      if (now - t0 < 16) return;
       const dt = Math.min(48, now - t0) / 16;
       t0 = now;
 
-      const rotY = now * 0.00012 + mx * 0.35;
-      const rotX = my * 0.25;
+      // Slow ambient orbit of the whole field around the moon
+      const rotY = now * 0.00012;
+      const rotX = Math.sin(now * 0.00008) * 0.08;
 
-      ctx.clearRect(0, 0, w, h);
+      // Soft home drift so the cloud stays alive
+      for (const n of nodes) {
+        n.hx += (Math.random() - 0.5) * DRIFT * dt;
+        n.hy += (Math.random() - 0.5) * DRIFT * dt;
+        n.hz += (Math.random() - 0.5) * DRIFT * 0.5 * dt;
+        n.hx = Math.max(-280, Math.min(280, n.hx));
+        n.hy = Math.max(-200, Math.min(200, n.hy));
+        n.hz = Math.max(80, Math.min(560, n.hz));
+      }
+
+      // Cursor repulsion in screen space → push 3D nodes away, then spring home
+      const hasCursor = mxPx >= 0 && myPx >= 0;
 
       for (const n of nodes) {
+        // Spring back toward home (orbit around moon)
+        n.vx += (n.hx - n.x) * SPRING * dt;
+        n.vy += (n.hy - n.y) * SPRING * dt;
+        n.vz += (n.hz - n.z) * SPRING * dt;
+
+        if (hasCursor) {
+          const p = project(n, rotY, rotX);
+          const dx = p.sx - mxPx;
+          const dy = p.sy - myPx;
+          const dist = Math.sqrt(dx * dx + dy * dy) || 0.001;
+          if (dist < REPEL_RADIUS) {
+            const force = (1 - dist / REPEL_RADIUS) * REPEL_STRENGTH * dt;
+            // Push away from cursor in screen plane, mapped into x/y velocity
+            n.vx += (dx / dist) * force * 1.1;
+            n.vy += (dy / dist) * force * 1.1;
+            // Slight depth kick so it feels 3D
+            n.vz += force * 0.35;
+          }
+        }
+
+        n.vx *= DAMP;
+        n.vy *= DAMP;
+        n.vz *= DAMP;
+
         n.x += n.vx * dt;
         n.y += n.vy * dt;
         n.z += n.vz * dt;
-        if (n.x < -280 || n.x > 280) n.vx *= -1;
-        if (n.y < -200 || n.y > 200) n.vy *= -1;
-        if (n.z < 60 || n.z > 580) n.vz *= -1;
+
+        // Soft bounds so nothing flies off forever
+        if (n.x < -320 || n.x > 320) n.vx *= -0.5;
+        if (n.y < -240 || n.y > 240) n.vy *= -0.5;
+        if (n.z < 40 || n.z > 620) n.vz *= -0.5;
+        n.x = Math.max(-340, Math.min(340, n.x));
+        n.y = Math.max(-260, Math.min(260, n.y));
+        n.z = Math.max(40, Math.min(640, n.z));
       }
+
+      ctx.clearRect(0, 0, w, h);
 
       const projected = nodes.map((n) => ({ n, p: project(n, rotY, rotX) }));
       projected.sort((a, b) => b.p.depth - a.p.depth);
@@ -151,15 +209,24 @@ export function SkillsNetwork3D() {
         const r = n.r * p.scale * 1.6;
         const glow = n.label ? 0.5 : 0.3;
 
+        // Brighter when near cursor
+        let boost = 1;
+        if (hasCursor) {
+          const ddx = p.sx - mxPx;
+          const ddy = p.sy - myPx;
+          const d = Math.sqrt(ddx * ddx + ddy * ddy);
+          if (d < REPEL_RADIUS) boost = 1 + (1 - d / REPEL_RADIUS) * 0.55;
+        }
+
         ctx.beginPath();
-        ctx.fillStyle = `rgba(14, 165, 233, ${glow * 0.25 * p.scale})`;
-        ctx.arc(p.sx, p.sy, r * 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(14, 165, 233, ${glow * 0.25 * p.scale * boost})`;
+        ctx.arc(p.sx, p.sy, r * 3.2 * (boost > 1 ? 1.15 : 1), 0, Math.PI * 2);
         ctx.fill();
 
         ctx.beginPath();
         ctx.fillStyle = n.label
-          ? `rgba(186, 230, 253, ${0.85 * p.scale})`
-          : `rgba(125, 211, 252, ${0.5 * p.scale})`;
+          ? `rgba(186, 230, 253, ${0.85 * p.scale * Math.min(boost, 1.2)})`
+          : `rgba(125, 211, 252, ${0.5 * p.scale * Math.min(boost, 1.2)})`;
         ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
         ctx.fill();
 
@@ -175,13 +242,13 @@ export function SkillsNetwork3D() {
 
     const onMove = (e: MouseEvent) => {
       const rect = canvas.getBoundingClientRect();
-      mx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      my = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      mxPx = e.clientX - rect.left;
+      myPx = e.clientY - rect.top;
     };
 
     const onLeave = () => {
-      mx = 0;
-      my = 0;
+      mxPx = -1;
+      myPx = -1;
     };
 
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
