@@ -447,7 +447,20 @@ function Index() {
               <p className="signature text-3xl text-foreground/70 sm:text-4xl">Karthikeyan Y</p>
               <p className="mt-2 font-mono text-[10px] tracking-[0.18em] text-muted-foreground uppercase">AI Engineer</p>
             </div>
-            <p className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground">© {new Date().getFullYear()}</p>
+            <div className="flex flex-col items-start gap-4 sm:items-end">
+              <a
+                href="https://leetcode.com/u/KarthiKN123/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LeetCode profile"
+                className="inline-flex size-9 items-center justify-center border border-foreground/15 text-muted-foreground transition-colors hover:border-bronze hover:text-bronze"
+              >
+                <svg viewBox="0 0 24 24" className="size-4.5" fill="currentColor" aria-hidden>
+                  <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 7.992-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.56 2.56 0 0 1 .237-1.041 2.494 2.494 0 0 1 .614-1.003l3.854-4.126a1.375 1.375 0 0 0 0-1.943L12.522.438A1.374 1.374 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z" />
+                </svg>
+              </a>
+              <p className="font-mono text-[10px] tracking-[0.14em] text-muted-foreground">© {new Date().getFullYear()}</p>
+            </div>
           </Reveal>
         </div>
       </section>
